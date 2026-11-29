@@ -31,9 +31,16 @@
 
   <title>KRADE</title>
   <meta name="theme-color" content="#070E1A">
-  <!-- 로딩 화면 로고(assets/brand.png를 자른 것). Flutter 에셋 폴더의 파일을 그대로 쓴다(외부 CDN 없음). -->
-  <link rel="preload" href="assets/assets/images/brand/krade_highest.png" as="image">
+  <!-- 로고 글자 서체. Flutter 에셋 폴더의 파일을 그대로 쓴다(외부 CDN 없음). -->
+  <link rel="preload" href="assets/assets/fonts/SofiaSansExtraCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/assets/images/brand/krade_mark.png" as="image">
   <style>
+    @font-face {
+      font-family: "KradeSofia";
+      src: url("assets/assets/fonts/SofiaSansExtraCondensed-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: block;
+    }
     html, body { margin: 0; background: #070E1A; }
     /* `flutter run -d chrome`(디버그)일 때 Flutter 도구가 끼워 넣는 파란 로딩 막대를 숨긴다.
        릴리스 빌드에는 원래 없다. */
@@ -50,21 +57,25 @@
       pointer-events: none !important;
     }
     /* Flutter 시작 화면(lib/features/splash/splash_gate.dart)과 같은 크기·위치.
-       --logo = SplashGate.logoSize, 이미지 높이 = ×(346/257), 가로:세로 = 1201:346
-       (KradeLogo 비율). 이미지는 Flutter와 같은 assets/images/brand/krade_highest.png. */
+       --logo = SplashGate.logoSize, 심볼 가로 = ×(363/265), 글자 = ×1.3, 간격 = ×0.28
+       (KradeLogo 비율). 심볼은 Flutter와 같은 assets/images/brand/krade_mark.png. */
     #krade-loader {
       --logo: 56px;
       position: fixed; inset: 0; z-index: 10;
       display: flex; align-items: center; justify-content: center;
-      padding: 0 16px;
+      gap: calc(var(--logo) * 0.28);
       background: #070E1A;
     }
     #krade-loader img {
       display: block;
-      height: calc(var(--logo) * 346 / 257);
-      max-width: 100%; object-fit: contain;
+      width: calc(var(--logo) * 363 / 265); height: var(--logo);
       opacity: 0; transform: translateY(calc(var(--logo) * 0.25));
       animation: krade-rise 700ms cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+    }
+    #krade-loader span {
+      font: 700 calc(var(--logo) * 1.3)/1 "KradeSofia", sans-serif;
+      letter-spacing: calc(var(--logo) * 0.06);
+      color: #EDEFF3;
     }
     @keyframes krade-rise { to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) {
@@ -76,7 +87,8 @@
 <body>
   <!-- Flutter가 로드되는 동안 보이는 로고 화면. Flutter 시작 화면이 같은 로고를 그리면 지운다. -->
   <div id="krade-loader" role="img" aria-label="KRADE">
-    <img src="assets/assets/images/brand/krade_highest.png" alt="" aria-hidden="true">
+    <img src="assets/assets/images/brand/krade_mark.png" alt="" aria-hidden="true">
+    <span aria-hidden="true">KRADE</span>
   </div>
   <script>
     (function () {
