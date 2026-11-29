@@ -1,11 +1,11 @@
 {
-    "name": "krade_app",
-    "short_name": "krade_app",
+    "name": "KRADE",
+    "short_name": "KRADE",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#070E1A",
+    "theme_color": "#070E1A",
+    "description": "같은 나이대 안에서 내 위치를 확인하는 KRADE",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
